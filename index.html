@@ -1581,7 +1581,7 @@ html.rd16 body input[type=radio]{appearance:none;-webkit-appearance:none;width:2
 .dh-goal{margin:0}
 .dh-phx{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .dh-pc{border-radius:12px;background:var(--surface2);padding:8px 4px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;border-bottom:3px solid var(--dh-hob);min-width:0}
-.dh-pc b{font:700 28px/1 var(--f-display)}.dh-pc b small{font:600 13px var(--f-body,inherit);color:var(--muted)}.dh-pc span{font-size:12px;color:var(--muted);line-height:1.25}.dh-pc.dh-off span{font-size:11px}
+.dh-pc b{font:700 28px/1 var(--f-display)}.dh-pc b small{font:600 13px var(--f-body,inherit);color:var(--muted)}.dh-pc span{font-size:12px;color:var(--muted);line-height:1.25}.dh-pc.dh-off{padding-left:3px;padding-right:3px}.dh-pc.dh-off span{letter-spacing:-.2px}
 .dh-pc.dh-k0{border-bottom-color:var(--dh-in)}.dh-pc.dh-k2{border-bottom-color:var(--dh-ou)}.dh-pc.dh-k1,.dh-pc.dh-k3{border-bottom-color:var(--dh-ho)}
 .dh-pc.dh-off{background:none;border:1px dashed var(--line);color:var(--faint)}.dh-pc.dh-off b{color:var(--faint)}
 .dh-safe{margin:0;padding:8px 10px;border-radius:12px;background:var(--warn-soft);color:var(--fg)}
@@ -1803,7 +1803,7 @@ function tagOf(w){if(!w)return'Інше';if(!tagOn())return tagN((wTpl(w)||{}).t
 function tagInfo(w){const m=w.tagM||null,x=tagX(Object.assign({},w,{tagM:null})),A=tagAuto(w);const t=wTpl(w);return{m,auto:x||A.t,why:x?(t&&t.tag&&t.tag!=='Інше'?'тип шаблону «'+t.name+'»':'записано в тренуванні'):A.why,src:x?'x':A.src}}
 
 const IC={play:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l12-7.4c.6-.4.6-1.3 0-1.7l-12-7.4C7.9 3.3 7 3.8 7 4.6z"/></svg>',stop:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>'};
-const APPV='58.59.1 · 28.11.2026';
+const APPV='58.59.2 · 29.11.2026';
 /* ---- Android-застосунок: міст до системи (у браузері AND = null і нічого не змінюється) ---- */
 const AND=(()=>{try{return window.TrenAndroid||null}catch(e){return null}})();
 const IOSD=(()=>{try{const u=navigator.userAgent||'';return/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&'ontouchend' in document)}catch(e){return false}})();
@@ -9558,7 +9558,7 @@ Object.assign(ACT,{
  'br-all'(){brPickSheet()},
  'br-ex'(el){brOpenEx(el.dataset.v)},
  'br-fav'(el){const id=el.dataset.v;brFav(id);save();if(SHEET==='brex'&&BRO&&BRO.id===id)brExSheet();else if(SHEET==='brpick')brPickSheet();else render()},
- 'br-go'(el){brStart(el.dataset.v)},
+ 'br-go'(el){brStart(el.dataset.v,br1()?{cd:brSet().cd}:undefined)},/* 58.59.2: ▶ на картці - теж з відліком */
  'br-dur'(el){if(!BRO)return;const v=el.dataset.v;if(v==='inf'){BRO.dur=null;BRO.oth=false}else if(v==='oth'){BRO.oth=true;if(BRO.dur==null)BRO.dur=brSet().dur||300}else{BRO.dur=+v;BRO.oth=false}brExSheet();if(v==='oth')setTimeout(()=>{const i=$('#br-oth');if(i)try{i.focus()}catch(x){}},50)},
  'br-osnd'(el){if(BRO){BRO.snd=el.dataset.v;brExSheet()}},
  'br-ovib'(el){if(BRO){BRO.vib=el.dataset.v;brExSheet()}},
