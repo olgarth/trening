@@ -1642,6 +1642,10 @@ body.dhopen{overflow:hidden}
 .dh-pz .dh-dig{color:var(--fg)}
 .dh-tm{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--muted);font-weight:600}.dh-tm b{font:700 20px/1 var(--f-display);color:var(--fg)}
 .dh-sndc{align-self:center}.dh-raf .dh-ball{transition:none}.dh-btn1{display:grid;align-self:stretch;width:100%}.dh-sndc.dh-soff{opacity:.75}.dh-cnt .dh-arc{display:none}
+.c594 .dh-dig,.c594 .tm-dig{transform:translateY(-.052em)}
+.dh-ses.dh-c4{background:color-mix(in srgb,var(--fg) 9%,var(--bg))}
+.dh-c4 .dh-trk,.dh-c4 .dh-ball{display:none}
+.dh-c4 .dh-dig{color:var(--fg)}
 .dh-btns .btn{min-height:52px;font-size:17px}.dh-pzb{background:var(--fg);color:var(--bg);border-color:var(--fg)}.dh-stop{color:var(--bad)}
 @media (max-height:600px){.dh-fig{width:min(64vw,38vh,240px)}.dh-phn{font-size:28px}}
 </style>
@@ -1803,7 +1807,7 @@ function tagOf(w){if(!w)return'Інше';if(!tagOn())return tagN((wTpl(w)||{}).t
 function tagInfo(w){const m=w.tagM||null,x=tagX(Object.assign({},w,{tagM:null})),A=tagAuto(w);const t=wTpl(w);return{m,auto:x||A.t,why:x?(t&&t.tag&&t.tag!=='Інше'?'тип шаблону «'+t.name+'»':'записано в тренуванні'):A.why,src:x?'x':A.src}}
 
 const IC={play:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l12-7.4c.6-.4.6-1.3 0-1.7l-12-7.4C7.9 3.3 7 3.8 7 4.6z"/></svg>',stop:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>'};
-const APPV='58.59.3 · 29.11.2026';
+const APPV='58.59.4 · 29.11.2026';
 /* ---- Android-застосунок: міст до системи (у браузері AND = null і нічого не змінюється) ---- */
 const AND=(()=>{try{return window.TrenAndroid||null}catch(e){return null}})();
 const IOSD=(()=>{try{const u=navigator.userAgent||'';return/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&'ontouchend' in document)}catch(e){return false}})();
@@ -5617,7 +5621,7 @@ function applyTheme(){const t=S.settings.theme;const r=document.documentElement;
 function render(){try{nfSync()}catch(e){}if(BOOTW){/* 58.31: дані ще в сховищі - нічого не вводимо */try{applyTheme()}catch(e){}const m=document.getElementById('main');if(m)m.innerHTML=dataBanner();return}RIRC={};applyTheme();CMSHOWN='';const t=S.ui.tab;SCOPE=t==='log'?(S.draft&&isWarm(S.draft)?'warm':'main'):(t==='hist'||t==='stats')?(S.ui.scope==='warm'&&(t==='hist'?warmOn():warmStatsOn())?'warm':pastHide()?'view':'main'):'main';$('#ttl').textContent=TITLES[t];$('#tmini').textContent=TITLES[t];document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
  $('#tsub').innerHTML=t==='log'&&S.draft?runSub(S.draft):'';/* v58.6 */
  for(const k in CH)delete CH[k];
- document.body.classList.toggle('wide',t!=='log'||!S.draft);document.documentElement.classList.toggle('rd5',RD5());document.documentElement.classList.toggle('rd16',rd16f());document.documentElement.classList.toggle('rd17',rd17f());document.documentElement.classList.toggle('rd18',rd18f());document.documentElement.classList.toggle('rd19c',rd18f()&&rd19f());document.documentElement.classList.toggle('rd20c',rd18f()&&rd20f());document.documentElement.classList.toggle('rd24',rd24f());document.documentElement.classList.toggle('rd25',rd25f());document.documentElement.classList.toggle('rd27',rd27f());document.documentElement.classList.toggle('navcap',navCap());lookSave();if(!NAVP)navProbe();/* 58.35 F: вигляд 58.35 (цілі дотику, тост) - під прапорцем */
+ document.body.classList.toggle('wide',t!=='log'||!S.draft);document.documentElement.classList.toggle('rd5',RD5());document.documentElement.classList.toggle('rd16',rd16f());document.documentElement.classList.toggle('rd17',rd17f());document.documentElement.classList.toggle('rd18',rd18f());document.documentElement.classList.toggle('rd19c',rd18f()&&rd19f());document.documentElement.classList.toggle('rd20c',rd18f()&&rd20f());document.documentElement.classList.toggle('rd24',rd24f());document.documentElement.classList.toggle('rd25',rd25f());document.documentElement.classList.toggle('rd27',rd27f());document.documentElement.classList.toggle('c594',br594());document.documentElement.classList.toggle('navcap',navCap());lookSave();if(!NAVP)navProbe();/* 58.35 F: вигляд 58.35 (цілі дотику, тост) - під прапорцем */
  const keep=LASTVIEW===t+'|'+(S.ui.stab||'')+'|'+(S.ui.ttab||'')+'|'+(S.ui.editTpl||'')+'|'+(S.draft?S.draft.id:''),y=window.scrollY;
  let openD=keep?[...document.querySelectorAll('#main details[open] > summary')].map(x=>x.textContent):[];
  const wasSq=$('#main').classList.contains('sqon'),hk=x=>x.textContent.replace(/\s+/g,'').slice(0,80);let openH=keep&&!wasSq?[...document.querySelectorAll('#main details.hlp[open]')].map(hk):[];/* ⓘ у Налаштуваннях мають однаковий заголовок - відновлюємо за текстом пояснення; після пошуку - нічого */if(!window.__rdy4Old){/* 58.34 Ш3: вкладені розділи в лінивому (не розгорнутому) розділі - їх немає в DOM, стан «відкрито» переноситься далі */const inD=new Set([...document.querySelectorAll('#main details > summary')].map(x=>x.textContent)),inH=new Set([...document.querySelectorAll('#main details.hlp')].map(hk));openD=keep?[...new Set(openD.concat(LZOD.filter(x=>!inD.has(x))))]:[];openH=keep&&!wasSq?[...new Set(openH.concat(LZOH.filter(x=>!inH.has(x))))]:[];LZOD=!setqAct()&&!wasSq?openD:[];LZOH=openH}
@@ -9129,7 +9133,7 @@ const SNDS=[['sharp','Різкий','пробивається крізь муз�
 const sndP=()=>{const p=SNDOV||S.settings.sndP;return SNDS.some(x=>x[0]===p)?p:'sharp'};
 function tone(type,fr,t0,dur,peak,att,dec){const o=ACX.createOscillator(),g=ACX.createGain();o.type=type;o.frequency.value=fr;o.connect(g);g.connect(audioDest());if(SND9())g.gain.value=.0001;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(peak,t0+att);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.start(t0);o.stop(t0+dur+.05)}
 /* 58.59.3 «Звуки»: сигнали дихання (Чаша / Дерев'яний тук / Кришталь), клаци відліку наперед за годинником каналу, дзвін рингу в кінці. Параметри - Mac Документи/Звуки/Варіанти/params.json (SIG, CLK), params_bell.json (BR_, BELLS.b3) */
-const SND593=()=>!window.__snd593Old;const S593=()=>br1()&&SND593();
+const SND593=()=>!window.__snd593Old;/* 58.59.4: цифри Barlow Condensed по центру (ink нижче центру рядка на ≈0,052em), відлік дихання без кіл на сірому */function br594(){try{return br1()&&!window.__br594Old}catch(e){return false}}const S593=()=>br1()&&SND593();
 const BRSIG={bowl:{nm:'Чаша',f:{in:587.3,ho:493.9,ou:392},p:[['sine',1,.55,.006,0,2.2,0,0],['sine',1.0045,.28,.006,0,2,0,0],['sine',2.71,.16,.004,0,1.1,0,0],['sine',5.13,.05,.003,0,.45,0,0]],ho:.55},
  wood:{nm:'Дерев’яний тук',f:{in:1046.5,ho:880,ou:698.5},p:[['sine',1.5,.85,.001,0,.11,2/3,.012],['triangle',2.42,.22,.001,0,.05,0,0],['sine',.5,.25,.001,0,.06,0,0]],ho:.7},
  crystal:{nm:'Кришталь',f:{in:1568,ho:1318.5,ou:1046.5},p:[['sine',1,.42,.003,0,1.1,0,0],['sine',1.0035,.2,.003,0,1,0,0],['sine',2.76,.09,.002,0,.35,0,0]],ho:.6}};
@@ -9432,7 +9436,7 @@ function brSndLbl(){if(br1()&&BR){if(brSndOff())return'Звук вимкнено
 function brRender(){if(!BR)return;let h=$('#brHost');if(!h){h=document.createElement('div');h.id='brHost';document.body.appendChild(h)}const e=brE(),p=brPos(e),pz=!!BR.pAt,ph=p.ph,PH=BR_PH[ph.i],cd=brInCd();BR.dn=-2;BR.dw={};
  const tops=BR.P.map((q,j)=>`<div class="dh-tc${j===p.j&&!cd?' on':''}"><b>${String(q.d).replace('.',',')}</b><span>${BR_PH[q.i][1]}</span></div>`).join('');
  const n=Math.min(24,Math.max(1,Math.round(ph.d))),dots=Array.from({length:n},(_,i)=>{const a=(i/n)*2*Math.PI-Math.PI/2;return`<circle class="dh-dt" data-i="${i}" cx="${(150+124*Math.cos(a)).toFixed(1)}" cy="${(150+124*Math.sin(a)).toFixed(1)}" r="5"></circle>`}).join('');
- h.innerHTML=`<div class="dh-ses dh-${pz?'pz':cd?'in dh-cnt':ph.k}${br1()?' dh-raf':''}" role="dialog" aria-modal="true" aria-label="Дихання: ${esc(BR.ex.nm)}"><div class="dh-top"><span class="dh-snm">${esc(BR.ex.nm)} ${brDg(BR.ex.ph)}</span><span id="br-cy"></span></div><div class="dh-tcs">${tops}</div>
+ h.innerHTML=`<div class="dh-ses dh-${pz?'pz':cd?(br594()?'c4 dh-cnt':'in dh-cnt'):ph.k}${br1()?' dh-raf':''}" role="dialog" aria-modal="true" aria-label="Дихання: ${esc(BR.ex.nm)}"><div class="dh-top"><span class="dh-snm">${esc(BR.ex.nm)} ${brDg(BR.ex.ph)}</span><span id="br-cy"></span></div><div class="dh-tcs">${tops}</div>
  <div class="dh-mid"><div class="dh-phn" aria-live="polite">${pz?'На паузі':cd?'Приготуйся':PH[1]}</div><div class="dh-hint">${pz?'продовжимо з початку цієї фази':cd?'сядь зручно, плечі вільні':PH[2]}</div>
  <div class="dh-fig"><svg viewBox="0 0 300 300" aria-hidden="true"><circle class="dh-trk" cx="150" cy="150" r="140"></circle><circle class="dh-arc" id="br-arc" cx="150" cy="150" r="140" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 150 150)"></circle>${pz||cd?'':dots}</svg><div class="dh-ball" id="br-ball"></div><span class="dh-dig" id="br-dig"></span></div></div>
  <div class="dh-tm"><span>Минуло <b id="br-el"></b></span><span id="br-lf"></span></div>
