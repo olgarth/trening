@@ -1869,7 +1869,7 @@ function tagOf(w){if(!w)return'Інше';if(!tagOn())return tagN((wTpl(w)||{}).t
 function tagInfo(w){const m=w.tagM||null,x=tagX(Object.assign({},w,{tagM:null})),A=tagAuto(w);const t=wTpl(w);return{m,auto:x||A.t,why:x?(t&&t.tag&&t.tag!=='Інше'?'тип шаблону «'+t.name+'»':'записано в тренуванні'):A.why,src:x?'x':A.src}}
 
 const IC={play:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l12-7.4c.6-.4.6-1.3 0-1.7l-12-7.4C7.9 3.3 7 3.8 7 4.6z"/></svg>',stop:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>'};
-const APPV='58.74 · 24.12.2026';
+const APPV='58.74.1 · 25.12.2026';
 /* ---- Android-застосунок: міст до системи (у браузері AND = null і нічого не змінюється) ---- */
 const AND=(()=>{try{return window.TrenAndroid||null}catch(e){return null}})();
 const IOSD=(()=>{try{const u=navigator.userAgent||'';return/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&'ontouchend' in document)}catch(e){return false}})();
@@ -6157,6 +6157,7 @@ function stSetHTML(){const on=stOn();return`<label class="chk"><input type="chec
  ${hlp('Рядок «Стан сьогодні» на екрані «Запис» - вводиш сон, вагу'+gmT(', дані Garmin','')+' будь-коли протягом дня (і без тренування). Картка «Стан організму» в «Аналітиці» показує, як вони змінюються.<br><b>Приклад:</b> зранку ввів сон 7,40 і вагу 82,1 - увечері в тренуванні ці поля вже заповнені.')}
  ${on?`<label class="chk"><input type="checkbox" data-c="stline" id="set-stline" ${S.settings.stLine!==false?'checked':''}>Рядок «Стан сьогодні» на екрані «Запис»</label>
  <label class="chk"><input type="checkbox" data-c="stcard" id="set-stcard" ${S.settings.stCard!==false?'checked':''}>Картка «Стан організму» в «Аналітиці»</label>
+ ${st75()?stXlChk('set-stxl'):''}
  <div class="field"><span>Що вводити</span></div>${DSF.filter(x=>x[3]!=='g'||gOn()).map(([k,l,u,g])=>`<label class="chk"><input type="checkbox" data-c="stf" data-k="${k}" id="stf-${k}" ${stF(k)?'checked':''}><span>${esc(l)}${g?' <span class="muted">(Garmin)</span>':''}</span></label>`).join('')}
  ${gOn()||rd13f()?'':'<p class="muted small" style="margin:0">Показники Garmin з’являться тут, коли увімкнеш Garmin в «Обладнання і пристрої».</p>'}
  ${hlp('<b>Самопочуття</b>: зранку, до зарядки, ти ще не знаєш, як почуваєшся - тому типово вимкнено. Увімкни, якщо хочеш відмічати його ввечері в дні без тренування (у тренуванні воно вводиться як і раніше).'+gmT('<br><b>ВСР</b> (варіабельність серцевого ритму) - середня за ніч з Garmin, мс. <b>Пульс спокою</b> і <b>стрес</b> - з Garmin за день.',''))}
@@ -8842,10 +8843,10 @@ function repNotes(M){const H=[],lo=M.lo,hi=M.hi,G=M.G,td='border:1px solid #000;
 /* 58.35 С12: вибраний місяць діє лише в календарному місяці, коли його вибрали (S.ui.monthAt); далі - repM0 */function repYm(){const ms=monthsList();return ms.includes(S.ui.month)&&(!RD5()||S.ui.monthAt===todayStr().slice(0,7))?S.ui.month:repM0(ms)}
 function repSheet(k){const ym=repYm(),P=(S.settings.repPer||{})[k],mn=MON[+ym.slice(5)-1].toLowerCase()+' '+ym.slice(0,4);
  if(k==='nc'){const v=P==='4w'?'4w':'m';openSheet(`<h3>Звіт у Нотатки</h3><div class="seg" id="rep-per-nc">${[['m',mn[0].toUpperCase()+mn.slice(1)],['4w','Останні 4 тижні']].map(([x,l])=>`<button class="${v===x?'on':''}" data-a="rep-per" data-k="nc" data-v="${x}">${l}</button>`).join('')}</div><p class="muted small" style="margin:0">Головне, м’язи проти цілі, сила, де відстаю і що зробити наступного тижня. У Нотатках вставиться таблицями.</p><button class="btn pri full" data-a="rep-go" data-k="nc">Скопіювати</button>`,'repnc');return}
- const v=P==='one'?'one':'all';const canSh=!!(navigator.canShare&&window.File),shOk=AND?typeof AND.shareBin==='function':canSh;/* v58.14: у застосунку «Поділитися» теж є */openSheet(`<h3>Звіт в Excel</h3><div class="seg" id="rep-per-xl">${[['all','Усі місяці'],['one','Лише '+mn]].map(([x,l])=>`<button class="${v===x?'on':''}" data-a="rep-per" data-k="xl" data-v="${x}">${l}</button>`).join('')}</div><p class="muted small" style="margin:0">Вкладки внизу: «Підсумок», місяці, «Вправи», «Пояснення». Таблиці з кольорами і графіки. Відкривається в Excel і Numbers; «Поділитися» - зберегти у Файли або відкрити одразу.</p>${!shOk?'':`<button class="btn pri full" data-a="rep-go" data-k="xl" data-v="share">Поділитися</button>`}<button class="btn ${!shOk?'pri ':''}full" data-a="rep-go" data-k="xl" data-v="save">Зберегти файл</button>`,'repxl')}
+ const v=P==='one'?'one':'all';const canSh=!!(navigator.canShare&&window.File),shOk=AND?typeof AND.shareBin==='function':canSh;/* v58.14: у застосунку «Поділитися» теж є */openSheet(`<h3>Звіт в Excel</h3><div class="seg" id="rep-per-xl">${[['all','Усі місяці'],['one','Лише '+mn]].map(([x,l])=>`<button class="${v===x?'on':''}" data-a="rep-per" data-k="xl" data-v="${x}">${l}</button>`).join('')}</div><p class="muted small" style="margin:0">Вкладки внизу: «Підсумок», місяці, «Вправи», «Пояснення». Таблиці з кольорами і графіки. Відкривається в Excel і Numbers; «Поділитися» - зберегти у Файли або відкрити одразу.</p>${st75()&&stOn()?stXlChk('rep-stxl')+`<p class="muted small" style="margin:0">Вага, сон, самопочуття${gmT(' і дані Garmin','')} по днях. Надсилаєш звіт комусь іншому - можна зняти.</p>`:''}${!shOk?'':`<button class="btn pri full" data-a="rep-go" data-k="xl" data-v="share">Поділитися</button>`}<button class="btn ${!shOk?'pri ':''}full" data-a="rep-go" data-k="xl" data-v="save">Зберегти файл</button>`,'repxl')}
 async function repGo(k,how){const ym=repYm(),P=(S.settings.repPer||{})[k];
  if(k==='nc'){const o=repNotes(repModel(P==='4w'?'4w':'m',ym));closeSheet();await clipHTML(o.html,o.text);return}
- let bin;{const ms=P==='one'?[ym]:monthsList();if(!mainW().some(w=>ms.some(m=>w.date.startsWith(m)))){toast('За вибраний період тренувань немає');return}}try{const ms=P==='one'?[ym]:monthsList(),s0=SCOPE;/* 58.46: Excel - усі записи */if(SCOPE==='view')SCOPE='main';try{bin=repXlsx(repXM(ms),{months:ms})}finally{SCOPE=s0}}catch(e){toast('Не вдалося зібрати файл Excel');return}
+ let bin;{const ms=P==='one'?[ym]:monthsList();if(!mainW().some(w=>ms.some(m=>w.date.startsWith(m)))){toast('За вибраний період тренувань немає');return}}try{const ms=P==='one'?[ym]:monthsList(),s0=SCOPE;/* 58.46: Excel - усі записи */if(SCOPE==='view')SCOPE='main';try{bin=repXlsx(repXM(ms),{months:ms,stAll:P!=='one'})}finally{SCOPE=s0}}catch(e){toast('Не вдалося зібрати файл Excel');return}
  const nm='trenuvannia-zvit-'+(P==='one'?ym:todayStr())+'.xlsx',MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';closeSheet();
  if(AND){if(AND.saveBin){if(!window.__rdy5Old&&how!=='share')try{localStorage.removeItem(KEYBKP)}catch(e){}/* 58.35 A2-4: звіт - не копія даних: позначка перерваного «Зберегти файл» копії не має зарахуватись успіхом звіту */let b='';for(let i=0;i<bin.length;i+=32768)b+=String.fromCharCode.apply(null,bin.subarray(i,i+32768));try{(how==='share'&&AND.shareBin?AND.shareBin:AND.saveBin).call(AND,nm,btoa(b),MIME)}catch(e){toast('Не вдалося зберегти файл')}}else toast('Онови застосунок, щоб зберігати Excel');return}
  const f=window.File?new File([bin],nm,{type:MIME}):null;if(how==='share'&&f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Звіт тренувань'});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -8946,7 +8947,7 @@ var horiz=ch.type==='barH',lbl=horiz;
 function ser(s,i){
 var col=s.color||PAL[i%PAL.length],isL=ch.type==='line'||s.line,x='<c:ser><c:idx val="'+i+'"/><c:order val="'+i+'"/><c:tx><c:v>'+xEsc(s.name||'')+'</c:v></c:tx>';
 if(isL)x+='<c:spPr><a:ln w="'+(s.dash?25400:22225)+'" cap="rnd">'+fill(col)+(s.dash?'<a:prstDash val="dash"/>':'')+'<a:round/></a:ln></c:spPr>'+
-(s.dash||ch.type!=='line'?'<c:marker><c:symbol val="none"/></c:marker>':'<c:marker><c:symbol val="circle"/><c:size val="5"/><c:spPr>'+fill(col)+'<a:ln>'+fill(col)+'</a:ln></c:spPr></c:marker>');
+(s.dash||s.nm||ch.type!=='line'?'<c:marker><c:symbol val="none"/></c:marker>':'<c:marker><c:symbol val="circle"/><c:size val="5"/><c:spPr>'+fill(col)+'<a:ln>'+fill(col)+'</a:ln></c:spPr></c:marker>');
 else x+='<c:spPr>'+fill(col)+'</c:spPr><c:invertIfNegative val="0"/>';
 if(lbl&&!isL)x+='<c:dLbls><c:numFmt formatCode="0.0" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>'+TX(800)+'<c:dLblPos val="outEnd"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>';
 x+='<c:cat>'+cache(ch.cats,catNum?'n':'s')+'</c:cat><c:val>'+cache(s.ref,'n')+'</c:val>';
@@ -8963,8 +8964,8 @@ var cat='<c:catAx><c:axId val="5001"/><c:scaling><c:orientation val="'+(horiz?'m
 '<c:crossAx val="5002"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>';
 var val='<c:valAx><c:axId val="5002"/><c:scaling><c:orientation val="minMax"/>'+(ch.yMax!=null?'<c:max val="'+ch.yMax+'"/>':'')+'<c:min val="'+(ch.yMin!=null?ch.yMin:0)+'"/></c:scaling><c:delete val="0"/><c:axPos val="'+(horiz?'t':'l')+'"/>'+
 (horiz?'':'<c:majorGridlines><c:spPr><a:ln w="6350">'+fill('E0E0E0')+'</a:ln></c:spPr></c:majorGridlines>')+(ch.yTitle?title(ch.yTitle,900,1):'')+
-'<c:numFmt formatCode="General" sourceLinked="0"/>'+TK+(horiz?ln:'<c:spPr><a:ln><a:noFill/></a:ln></c:spPr>')+TX(800)+
-'<c:crossAx val="5001"/><c:crosses val="autoZero"/><c:crossBetween val="between"/></c:valAx>';
+'<c:numFmt formatCode="'+xEsc(ch.yFmt||'General')+'" sourceLinked="0"/>'+TK+(horiz?ln:'<c:spPr><a:ln><a:noFill/></a:ln></c:spPr>')+TX(800)+
+'<c:crossAx val="5001"/><c:crosses val="autoZero"/><c:crossBetween val="between"/>'+(ch.yUnit?'<c:majorUnit val="'+ch.yUnit+'"/>':'')+'</c:valAx>';
 var leg=ch.series.length>1?'<c:legend><c:legendPos val="b"/><c:overlay val="0"/>'+TX(800)+'</c:legend>':'';
 return XH+'<c:chartSpace xmlns:c="'+NS_C+'" xmlns:a="'+NS_A+'" xmlns:r="'+NS_R+'"><c:roundedCorners val="0"/><c:chart>'+
 (ch.title?title(ch.title,1200)+'<c:autoTitleDeleted val="0"/>':'<c:autoTitleDeleted val="1"/>')+'<c:plotArea><c:layout/>'+plot+cat+val+'</c:plotArea>'+leg+
@@ -9121,6 +9122,65 @@ var P0=info[MS[MS.length-1]].start,P1=info[MS[0]].end;
 var WP=ALL.filter(w=>w.date>=P0&&w.date<=P1);
 var tN=n=>n+' '+(n%10===1&&n%100!==11?'тренування':'тренувань');
 var NOTE={color:'666666'};
+/* 58.74.1: «Стан організму» - кожен день із записами, середні за місяць, зміни і графіки. M.st={ks:[{k,l}],rows:[{d,v:{k:число},a7}]} за весь час; тут - лише період звіту */
+function stateSh(){
+if(!M.st||!M.st.rows.length)return[];
+var ks0=[].concat(opts.months||MS).sort(),A0=opts.stAll?'0000-00-00':ks0[0]+'-01',lm=ks0[ks0.length-1],A1=opts.stAll?today:rS(Date.UTC(+lm.slice(0,4),+lm.slice(5,7),0));if(A1>today)A1=today;
+var D=M.st.rows.filter(x=>x.d>=A0&&x.d<=A1);if(!D.length)return[];
+var KS=M.st.ks.filter(k=>D.some(x=>x.v[k.k]!=null)),bw=KS.some(k=>k.k==='bw'),KO=KS.filter(k=>k.k!=='bw');
+var FM={bw:'0.0',sleep:'[h]:mm',well:'0.0'},DF={bw:'+0.0;-0.0;0.0',sleep:'+0" хв";-0" хв";0" хв"',well:'+0.0;-0.0;0.0'},c0=bw?5:3,cv=(k,v)=>v==null?null:k==='sleep'?v/24:v;
+var s=rSh('Стан організму'),nm=ym=>R_MON[+ym.slice(5,7)-1]+' '+ym.slice(0,4),pmOf=ym=>rS(rD(ym+'-01')-864e5).slice(0,7);
+var YM=[];D.forEach(x=>{var y=x.d.slice(0,7);if(YM.indexOf(y)<0)YM.push(y);});YM.reverse();/* новіші вгорі, як аркуші місяців */
+var pm=pmOf(YM[YM.length-1]),PD=M.st.rows.filter(x=>x.d.slice(0,7)===pm&&x.d<A0),L=YM.concat(PD.length?[pm]:[]);
+s.title('Стан організму',rDM(D[0].d,1)+'-'+rDM(D[D.length-1].d,1)+' · усі дні із записами, а не лише дні тренувань');
+s.put(4,1,'Середні за місяць',RZ.SEC);
+s.head(5,['Місяць','Днів із записами'].concat(bw?['Вага на початку, кг','Вага в кінці, кг']:[],KO.map(k=>k.l)));
+var HC=L.length>1,m0=6,z0=m0+L.length+1,q0=z0+2,ch0=HC?q0+L.length:z0;/* найдавнішому місяцю порівнювати нема з чим; один місяць - без таблиці змін */
+var nCh=['bw','sleep','gHrv'].filter(k=>D.filter(x=>x.v[k]!=null).length>=2&&KS.some(q=>q.k===k));
+var h0=ch0+(nCh.length?17:0),d0=h0+2,dE=d0+D.length-1;/* h0 - заголовок щоденної таблиці, d0 - перший день */
+var BX={};/* підсумки місяця: рядки, кількість */
+L.forEach((ym,i)=>{
+var r=m0+i,old=ym===pm&&PD.length>0&&i===L.length-1,R=(old?PD:D.filter(x=>x.d.slice(0,7)===ym)),a=old?0:d0+D.indexOf(R[0]),e=a+R.length-1,o=BX[ym]={n:{},v:{},r:r};
+s.put(r,1,nm(ym)+(old?' (для порівняння)':ym===today.slice(0,7)&&A1===today?' (триває)':''),old?NOTE:null);s.put(r,2,R.length,rNF('0'));
+var cell=(c,k,X,row0,row1)=>{var v=X.length?rAvg(X.map(x=>cv(k,x.v[k]))):'-';s.put(r,c,old?v:{f:'IFERROR(AVERAGE('+rL(k==='bw'?3:c)+row0+':'+rL(k==='bw'?3:c)+row1+'),"-")',v:v},rNF(FM[k]||'0',{align:'right'}));return v;};
+if(bw){
+var B=R.filter(x=>x.v.bw!=null);o.n.bw=B.length;
+if(B.length){var f=B[0].d,l=B[B.length-1].d,P=B.filter(x=>x.d<=rAdd(f,6)),E=B.filter(x=>x.d>rAdd(l,-7)),at=x=>d0+D.indexOf(x);
+if(rD(l)-rD(f)>=7*864e5)o.v.b0=cell(3,'bw',P,old?0:at(P[0]),old?0:at(P[P.length-1]));else s.put(r,3,'-',{align:'right'});
+o.v.bw=cell(4,'bw',E,old?0:at(E[0]),old?0:at(E[E.length-1]));}
+else{s.put(r,3,'-',{align:'right'});s.put(r,4,'-',{align:'right'});}
+}
+KO.forEach((k,j)=>{var X=R.filter(x=>x.v[k.k]!=null);o.n[k.k]=X.length;o.v[k.k]=cell(c0+j,k.k,X,a,e);});
+});
+if(HC)s.put(z0,1,'Зміна до попереднього місяця',RZ.SEC);
+if(HC)s.head(z0+1,['Місяць',''].concat(bw?['','Вага в кінці, кг']:[],KO.map(k=>k.k==='sleep'?'Сон, хв':k.l)));
+L.slice(0,-1).forEach((ym,i)=>{
+var r=q0+i,o=BX[ym],p=BX[pmOf(ym)];s.put(r,1,nm(ym));
+var dl=(c,k)=>{var ok=p&&o.n[k]>=2&&p.n[k]>=2,m=k==='sleep'?1440:1,t=k==='bw'||k==='well'?1:0;/* округлено, щоб не було «-0» */s.put(r,c,ok?{f:'ROUND(('+rL(c)+o.r+'-'+rL(c)+p.r+')*'+m+','+t+')',v:Math.round((o.v[k]-p.v[k])*m*(t?10:1))/(t?10:1)||0}:'-',rNF(DF[k]||'+0;-0;0',{align:'right'}));};
+if(bw)dl(4,'bw');KO.forEach((k,j)=>dl(c0+j,k.k));
+});
+if(HC)s.put(ch0-1,1,'«-» - замало записів для порівняння (менше 2 за місяць) або попереднього місяця немає. Невеликі зміни часто випадкові.',NOTE);
+s.colW=[24,10].concat(bw?[11,14]:[],KO.map(()=>13));
+var Q=xQ('Стан організму')+'!',rg=c=>Q+'$'+rL(c)+'$'+d0+':$'+rL(c)+'$'+dE,vs=k=>D.map(x=>x.v[k]).filter(v=>v!=null);
+var cw=i=>{var x=0;for(var c=0;c<40;c++){if(x>=i*12.6)return c;x+=((s.colW[c]||9.1)*7+5)/37.8;}return 40;};
+nCh.forEach((k,i)=>{
+var v=vs(k),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),c=k==='bw'?3:c0+KO.map(x=>x.k).indexOf(k),ch={type:'line',cats:rg(1),from:{col:cw(i),row:ch0},w:12,h:7.5,blanks:'span'};
+if(k==='bw')Object.assign(ch,{title:'Вага, кг',yMin:Math.floor(mn)-1,yMax:Math.ceil(mx)+1,series:[{name:'Зважування',ref:rg(3),color:'A9C1DC'},{name:'Середня за 7 днів',ref:rg(4),color:'E15759',nm:1}]});
+else if(k==='sleep')Object.assign(ch,{title:'Сон, год:хв',yMin:Math.max(0,Math.floor(mn)-1)/24,yMax:(Math.ceil(mx)+1)/24,yFmt:'[h]:mm',yUnit:1/24,series:[{name:'Сон',ref:rg(c),color:'4C78A8'}]});
+else Object.assign(ch,{title:'ВСР за ніч, мс',yMin:Math.max(0,Math.floor(mn/5)*5-5),yMax:Math.ceil(mx/5)*5+5,series:[{name:'ВСР',ref:rg(c),color:'59A14F'}]});
+s.charts.push(ch);
+});
+s.put(h0,1,'По днях',RZ.SEC);
+s.head(h0+1,['Дата','День'].concat(bw?['Вага, кг','Вага, середня за 7 днів']:[],KO.map(k=>k.l)));
+var WD=['нд','пн','вт','ср','чт','пт','сб'];
+D.forEach((x,i)=>{
+var r=d0+i;s.put(r,1,rSer(x.d),rNF('dd.mm.yy',{align:'left'}));s.put(r,2,WD[new Date(rD(x.d)).getUTCDay()]);
+if(bw&&x.v.bw!=null){s.put(r,3,x.v.bw,rNF('0.0'));if(x.a7!=null)s.put(r,4,x.a7,rNF('0.0'));}
+KO.forEach((k,j)=>{var v=cv(k.k,x.v[k.k]);if(v!=null)s.put(r,c0+j,v,rNF(k.k==='well'?'General':FM[k.k]||'0'));});
+});
+s.freeze='B4';s.landscape=1;s.fitH=0;s.filter='A'+(h0+1)+':'+rL(c0+KO.length-1)+dE;
+return[s];
+}
 /* місяць */
 function month(ym){
 var I=info[ym],sh=rSh(I.name),o=M.months[ym]||{},W=WP.filter(w=>w.date.slice(0,7)===ym);
@@ -9138,8 +9198,8 @@ var K=[['Тренувань',{f:'COUNTA(A'+r0+':A'+r1+')',v:n},'0'],
 ['Середня тривалість, хв',{f:'IFERROR(AVERAGE('+D+'),"-")',v:rAvg(dur)},'0'],
 ['Хв на робочий підхід',{f:'IFERROR(SUMIF('+D+',">0")/SUMIFS('+E+','+D+',">0"),"-")',v:sH?rSum(dW.map(w=>w.dur))/sH:'-'},'0.0'],
 ['Обсяг, т',{f:'SUM(F'+r0+':F'+r1+')/1000',v:rSum(W.map(w=>Math.round(w.vol)))/1000},'0.0'],
-['Самопочуття, з 10'+wIn('well'),{f:'IFERROR(AVERAGE(G'+r0+':G'+r1+'),"-")',v:rAvg(W.filter(w=>w.well!=null).map(w=>w.well))},'0.0'],
-['Сон, год:хв'+wIn('sleep'),{f:'IFERROR(AVERAGE(H'+r0+':H'+r1+'),"-")',v:rAvg(W.filter(w=>w.sleep!=null).map(w=>rHM(w.sleep)))},'[h]:mm'],
+['Самопочуття'+(M.st75?' у дні тренувань':'')+', з 10'+wIn('well'),{f:'IFERROR(AVERAGE(G'+r0+':G'+r1+'),"-")',v:rAvg(W.filter(w=>w.well!=null).map(w=>w.well))},'0.0'],
+['Сон'+(M.st75?' у дні тренувань':'')+', год:хв'+wIn('sleep'),{f:'IFERROR(AVERAGE(H'+r0+':H'+r1+'),"-")',v:rAvg(W.filter(w=>w.sleep!=null).map(w=>rHM(w.sleep)))},'[h]:mm'],
 ['Підходів з 0-1 у запасі',rir.n?rir.lo/rir.n:0,'0%'],['Ціль від, підходів',LO,'0'],['Ціль до, підходів',HI,'0']];
 K.forEach((k,i)=>{sh.put(5+i,1,k[0]);sh.put(5+i,2,k[1],rNF(k[2],{bold:1,align:'right'}));});
 sh.put(r0-2,1,'Тренування',RZ.SEC);
@@ -9278,6 +9338,7 @@ if(EX.length){rArrowCF(ex,'L',5,rE);ex.filter='A4:L'+rE;}
 ex.put(rE+2,1,'Зміна - останнє тренування проти першого. Шум: ±5% для кг, ±10% для повторів (+1 повтор ≈ +10%). У застосунку («Звіт») зміна за місяць рахується так само, між місяцями - за двома найкращими тренуваннями.',NOTE);
 ex.colW=[34,15,8,8,8,9,9,10,9,18,8,15];ex.freeze='B5';ex.landscape=1;
 /* Пояснення */
+var SX=stateSh();/* 58.74.1 */
 var ps=rSh('Пояснення');
 ps.title('Як читати звіт','Терміни і джерела. Порада без джерела позначена «оцінка».');
 ps.head(4,['Термін','Що це']);
@@ -9290,8 +9351,9 @@ ps.head(4,['Термін','Що це']);
 ['Кроки уперед','Тренування вправи, де стало більше повторів, більша вага або той самий підхід з більшим запасом. Прогресивне навантаження - основа росту (ACSM 2009).'],
 ['Форма дня, %','Середнє 1ПМ у тренуванні проти твого звичайного (медіана) у тих самих вправах: 100 - як зазвичай. Оцінка.'],
 ['Хв на робочий підхід','Тривалість / робочі підходи. Разом з відпочинком і розминкою. 3-4 хв - типово для відпочинку 2-3 хв між підходами (оцінка).'],
-['Готовність Garmin','Власна оцінка Garmin (0-100), методика закрита - для висновків потрібно щонайменше 10-15 тренувань із цим значенням (оцінка).'],
-['Джерела','Schoenfeld et al., J Sports Sci 2017 · Baz-Valle et al., J Hum Kinet 2022 · Pelland et al., Sports Med 2026 (препринт SportRxiv 2024) · Robinson et al., Sports Med 2024 · Refalo et al., Sports Med 2023 · Morán-Navarro et al., Eur J Appl Physiol 2017 · Grgic et al., J Sport Health Sci 2020 · Halperin et al., Sports Med 2022 · ACSM Position Stand, Med Sci Sports Exerc 2009']]
+['Готовність Garmin','Власна оцінка Garmin (0-100), методика закрита - для висновків потрібно щонайменше 10-15 тренувань із цим значенням (оцінка).']].concat(SX.length?[['Стан організму','Записи за всі дні, а не лише за дні тренувань. Тому середній сон тут і в аркуші місяця може різнитись: в аркуші місяця - лише дні тренувань.'],
+['Вага, середня за 7 днів','Середнє зважувань за останні 7 днів. Одне зважування щодня гуляє на 1-2 кг (вода, сіль, їжа), тому дивись на середню. Очевидні одруки у вазі пропущено.']].concat(M.st.ks.some(x=>x.k==='gHrv')?[['ВСР','Варіабельність серцевого ритму - наскільки різняться паузи між ударами серця. Середня за ніч, у мілісекундах. Порівнюй лише зі своїми звичайними числами.']]:[]):[],[
+['Джерела','Schoenfeld et al., J Sports Sci 2017 · Baz-Valle et al., J Hum Kinet 2022 · Pelland et al., Sports Med 2026 (препринт SportRxiv 2024) · Robinson et al., Sports Med 2024 · Refalo et al., Sports Med 2023 · Morán-Navarro et al., Eur J Appl Physiol 2017 · Grgic et al., J Sport Health Sci 2020 · Halperin et al., Sports Med 2022 · ACSM Position Stand, Med Sci Sports Exerc 2009']])
 .forEach((t,i)=>{ps.put(5+i,1,t[0],RZ.BT);ps.put(5+i,2,t[1],RZ.WRAP);ps.rowH[5+i]=15*Math.max(2,Math.floor(t[1].length/70)+1);});
 ps.colW=[22,80];ps.freeze='A5';
 /* v58.18: Групи по тижнях */
@@ -9310,7 +9372,7 @@ var bE=4+BRP.length,b0=bE+2;bs.put(b0,1,'Підсумок',RZ.SEC);
 [['Хвилин',{f:'SUM(F5:F'+bE+')',v:rnd1(rSum(BRP.map(b=>b.fa)))},'0.0'],['Сесій',{f:'COUNT(F5:F'+bE+')',v:BRP.length},'0'],['Середня сесія, хв',{f:'IFERROR(AVERAGE(F5:F'+bE+'),"-")',v:rnd1(rSum(BRP.map(b=>b.fa))/BRP.length)},'0.0'],['«Спокійніше» з позначених',{f:'IFERROR(COUNTIF(I5:I'+bE+',"Спокійніше")/(COUNTA(I5:I'+bE+')-COUNTIF(I5:I'+bE+',"-")),"-")',v:(function(){var n=BRP.filter(b=>b.rate).length;return n?BRP.filter(b=>b.rate==='Спокійніше').length/n:'-';})()},'0%']].forEach((k,i)=>{bs.put(b0+1+i,1,k[0]);bs.put(b0+1+i,2,k[1],rNF(k[2],{bold:1,align:'left'}));});
 bs.put(b0+6,1,'Оцінка - твоє відчуття одразу після сесії, а не вимірювання. Сон наступної ночі - дані, а не висновок: це збіг, а не доказ.',NOTE);
 bs.colW=[10,9,22,10,10,9,8,9,12,14];bs.freeze='A5';bs.landscape=1;bs.filter='A4:J'+bE;}
-return xlsxWrite({title:'Щоденник тренувань: звіт',sheets:[sh].concat(MO.map(m=>m.sh),[gw,ex],BS,[ps])});
+return xlsxWrite({title:'Щоденник тренувань: звіт',sheets:[sh].concat(MO.map(m=>m.sh),[gw,ex],SX,BS,[ps])});
 }
 return{repXlsx,xlsxWrite,zipStore}})();const repXlsx=(M,o)=>XL58.repXlsx(M,o);
 
@@ -9322,7 +9384,7 @@ function repXM(months){const C=calc(),out={},ws=C.ws.filter(w=>!isWarm(w)),warm=
  const wk={};ws.forEach(w=>{const k=weekStart(w.date);(wk[k]=wk[k]||[]).push(w)});out.weeks=Object.keys(wk).sort().map(k=>({ws:k,n:wk[k].length,hard:wk[k].reduce((t,w)=>t+C.wst[w.id].hard,0),g:groupSets(wk[k])}));
  out.ses=Object.values(C.ses).filter(o=>STR.includes(o.type)).map(o=>({k:o.k,label:o.label,type:o.type,exId:o.exId,reps:scReps(o),ses:o.ses.map(x=>({d:x.d,score:x.score,light:!!x.light,hard:x.hard,sets:x.sets,vol:x.vol,best:x.bestTxt&&String(x.bestTxt).replace(/ повт\./g,' повторів').replace(/вл\. вага/g,'власна вага'),ld:x.ld,rmx:x.rmx}))}));
  out.months={};(months||monthsList()).forEach(ym=>{const D=repData(ym);const T=repTips(D);out.months[ym]={n:D.R.ws.length,wk:D.R.wk,hard:D.R.hard,vol:D.R.vol,groups:D.R.groups,dur:D.R.dur,sl:D.R.sl,wl:D.R.wl,old1:!!window.__rdy1Old,lifts:D.L.map(x=>Object.assign({label:x.o.label,n:x.cur.length,ch:x.ch,how:x.how,st:x.st,best:x.best,reps:x.reps},window.__rdy3Old?{}:liftAB(x))),steps:D.S2,rir:D.RI,cal:{ok:D.cal.ok,nW:D.cal.nW},low:D.low,tips:T,morning:D.R.morning,B:{sl:D.B.sl,wl:D.B.wl,dur:D.B.dur},noS:RD5()&&D.R.ws.length&&!D.R.ws.some(w=>w.items.some(it=>STR.includes(it.type)))?nosT():''}});/* 58.35 Н25 */
- out.old3=!!window.__rdy3Old;out.old4=!!window.__rdy4Old;out.old5=!!window.__rdy5Old;out.old6=!!window.__brOld;out.breath=out.old6?[]:brXlRows();out.tdNo=!!tdSkip();out.grd=grSel();out.allGroups=groupSets(ws);out.allWk=weeksSpan(ws,'0000-00-00');out.allRir=repRir(ws);out.steps=0;return out}
+ out.old3=!!window.__rdy3Old;out.old4=!!window.__rdy4Old;out.old5=!!window.__rdy5Old;out.old6=!!window.__brOld;out.breath=out.old6?[]:brXlRows();out.st75=st75();out.st=stXlM();out.tdNo=!!tdSkip();out.grd=grSel();out.allGroups=groupSets(ws);out.allWk=weeksSpan(ws,'0000-00-00');out.allRir=repRir(ws);out.steps=0;return out}
 
 async function clipHTML(html,text){if(!AND&&window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);toast('Скопійовано - встав у Нотатки');return}catch(e){}}copyText(text)}
 
@@ -10223,6 +10285,12 @@ function brSumTxt(a,b){if(!brOn())return'';const A=brAgg(a,b);if(!A.n)return'';r
 function brMonRange(ym){const t=todayStr(),e=ym+'-'+String(new Date(+ym.slice(0,4),+ym.slice(5),0).getDate()).padStart(2,'0');return[ym+'-01',e<t?e:t]}
 function brRepCard(ym){const[a,b]=brMonRange(ym),t=brSumTxt(a,b);if(!t)return'';const A=brAgg(a,b);return`<section class="card stack rep" id="br-rep"><div class="lbl">Дихання</div><div class="small">${brMinTxt(A.s)} хв · ${A.n} ${pln(A.n,'сесія','сесії','сесій')} · днів з диханням ${A.days}</div></section>`}
 /* Excel: рядки сесій для аркуша «Дихання» */
+/* 58.74.1 (Олег 25.12): «Стан організму» в Excel - window.__st75Old - як 58.74; галочка S.settings.stXl (типово так) */function st75(){return!window.__st75Old}
+const stXlOn=()=>st75()&&stOn()&&S.settings.stXl!==false;
+const stXlChk=id=>`<label class="chk"><input type="checkbox" data-c="stxl" id="${id}" ${S.settings.stXl!==false?'checked':''}>Стан організму в Excel</label>`;
+/* ті самі показники і ті самі значення за день, що в картці «Стан організму»; середня вага за 7 днів - з усієї історії */
+function stXlM(){if(!stXlOn())return null;const ks=['bw','sleep','well'].concat(DSF.filter(x=>x[3]==='g'&&stF(x[0])).map(x=>x[0])),R={};ks.forEach(k=>{const P=stSeries(k,'0000-00-00');P.forEach((p,i)=>{const o=R[p.d]||(R[p.d]={d:p.d,v:{}});o.v[k]=p.y;if(k==='bw'){const f=addDays(p.d,-7),q=[];for(let j=i;j>=0&&P[j].d>f;j--)q.push(P[j].y);o.a7=avg(q)}})});
+ return{ks:ks.map(k=>({k,l:DSFK[k][1]+(DSFK[k][3]==='g'?' (Garmin)':'')+', '+(k==='sleep'?'год:хв':DSFK[k][2])})),rows:Object.keys(R).sort().map(d=>R[d])}}
 function brXlRows(){if(!brOn())return[];const M={};stSeries('sleep','0000-00-00',todayStr()).forEach(p=>{M[p.d]=p.y});
  return brSes().slice().sort((a,b)=>(a.startedAt||0)-(b.startedAt||0)).map(b=>{const e=brEx(b.exId),hr=new Date(b.startedAt||0).getHours(),nd=addDays(hr<4?addDays(b.date,-1):b.date,1);return{date:b.date,st:brTm(b.startedAt),nm:e?e.nm:b.nm,dg:(b.ph||[]).join('-'),pl:b.pl==null?null:Math.round(b.pl/6)/10,fa:Math.round((b.fa||0)/6)/10,cy:b.cy||0,end:b.pl==null?null:!brEarly(b),rate:b.rate?BR_RATE[b.rate][0]:'',sl:M[nd]!=null?M[nd]:null}})}
 /* захист сесії: стан BR раз на 10 с в окремий ключ; iPhone вивантажив сторінку - на старті підсумок «Сесію перервано» */
@@ -10446,7 +10514,7 @@ document.addEventListener('change',e=>{const el=e.target,c=el.dataset.c;if(el.da
  if(c==='sndp'){S.settings.sndP=el.value;save();return}
  if(c==='snd'){S.settings.sound=el.checked;save();if(el.checked){audioInit();beep(1400,.15)}return}
  if(c==='duck'){S.settings.duck=el.checked;save();audioMode();return}
- if(c==='ston'){S.settings.stOn=el.checked;save();render();return}if(c==='stline'){S.settings.stLine=el.checked;save();render();return}if(c==='stcard'){S.settings.stCard=el.checked;save();render();return}if(c==='mornask'){S.settings.mornAsk=el.checked;save();return}if(c==='stf'){const o=S.settings.stF=Object.assign({},S.settings.stF||{});DSF.forEach(([q])=>{if(!(q in o))o[q]=stF(q)});o[el.dataset.k]=el.checked;save();render();return}
+ if(c==='ston'){S.settings.stOn=el.checked;save();render();return}if(c==='stline'){S.settings.stLine=el.checked;save();render();return}if(c==='stcard'){S.settings.stCard=el.checked;save();render();return}if(c==='stxl'){S.settings.stXl=el.checked;save();return}if(c==='mornask'){S.settings.mornAsk=el.checked;save();return}if(c==='stf'){const o=S.settings.stF=Object.assign({},S.settings.stF||{});DSF.forEach(([q])=>{if(!(q in o))o[q]=stF(q)});o[el.dataset.k]=el.checked;save();render();return}
  if(c==='ntf'){S.settings.ntf=el.checked;save();NFLAST='x';nfSync();render();return}if(c==='vib'){S.settings.vib=el.checked;save();return}
  if(c==='sndSil'){S.settings.sndSilent=el.checked;save();audioMode();return}
  if(c==='warmmeta'){S.settings.warmMeta=el.checked;save();render();return}
